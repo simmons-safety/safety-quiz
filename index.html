@@ -64,6 +64,8 @@ var QUIZ = {
   button{display:block;width:100%;margin-top:16px;padding:16px;font:inherit;font-size:17px;font-weight:700;color:#fff;background:var(--blue);border:0;border-radius:12px;cursor:pointer}
   button:disabled{opacity:.55}
   .done{text-align:center;padding:44px 20px}
+  .gift{margin:14px 0 0;padding:18px;border-radius:14px;background:var(--amber);color:var(--navy);text-align:center;font-size:15.5px}
+  .gift b{display:block;font-size:17px;margin-bottom:4px}
   .foot{text-align:center;font-size:13.5px;color:var(--sub);margin-top:20px}
 </style>
 </head>
@@ -86,9 +88,9 @@ var QUIZ = {
       <div class="priv">
         <p>주식회사 시몬스(이하 “회사”)는 「개인정보 보호법」 등 관련 법령을 준수하며, 수집한 개인정보를 아래 목적으로만 이용하고 보유 기간이 끝나면 지체 없이 파기합니다.</p>
         <dl>
-          <dt>목적</dt><dd>안전보건회보 퀴즈 참여 확인 및 결과 안내</dd>
+          <dt>목적</dt><dd>안전보건회보 퀴즈 참여 확인, 결과 안내, 추첨 및 쿠폰 발송</dd>
           <dt>항목</dt><dd>부서, 성함, 퀴즈 답안, 제출 일시</dd>
-          <dt>기간</dt><dd>제출일로부터 6개월 (경과 시 자동 파기)</dd>
+          <dt>기간</dt><dd>제출일로부터 1개월 (경과 시 자동 파기)</dd>
         </dl>
         <p>동의를 거부할 권리가 있으며, 동의하지 않으면 퀴즈를 제출할 수 없습니다. 그 밖의 불이익은 없습니다.</p>
       </div>
@@ -101,6 +103,7 @@ var QUIZ = {
     <h2>퀴즈가 제출되었습니다</h2>
     <p>참여해 주셔서 감사합니다.<br>오늘도 끄고, 뽑고, 치우고 퇴근해요.</p>
   </section>
+  <p class="gift"><b>추첨을 통해 20명에게 커피쿠폰을 보내드립니다</b>참여 기간 1월 15일(금)까지<br>쿠폰 발송 1월 20일(수)</p>
   <p class="foot">(주)시몬스 안전보건경영부</p>
 </main>
 <script>
