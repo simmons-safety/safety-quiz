@@ -27,7 +27,9 @@ var QUIZ = {
     ['문어발식 콘센트 사용은 피해야 한다.', OX],
     ['소화기 압력계 바늘이 어느 색에 있어야 정상일까요?', [['1', '빨간색'], ['2', '노란색'], ['3', '녹색']]],
     ['내 키보다 높은 불도 직접 꺼야 한다.', OX],
-    ['사내에서 개인 온열기기는 쓸 수 없다.', OX]
+    ['사내에서 개인 온열기기는 쓸 수 없다.', OX],
+    // 세 번째 값은 힌트(선택). *별표* 사이 글자는 굵게 표시됩니다.
+    ['안전보건의 날은 매월 며칠일까요?', [['1', '1일'], ['2', '4일'], ['3', '10일']], '힌트: *사*랑하는 *사*람에게 안전을 선*사*하세요']
   ]
 };
 </script>
@@ -50,6 +52,7 @@ var QUIZ = {
   fieldset{margin:14px 0 0}
   legend{float:left;width:100%;padding:0;margin-bottom:10px;font-weight:700;font-size:17px;line-height:1.45;color:var(--navy)}
   legend span{color:var(--blue);margin-right:6px}
+  .hint{clear:both;margin:0 0 10px;font-size:15px}.hint b{font-weight:900;color:var(--navy)}
   .opts{clear:both;display:grid;gap:8px}
   .opts.ox{grid-template-columns:1fr 1fr}
   .o{display:flex;align-items:center;gap:10px;min-height:50px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
@@ -103,7 +106,7 @@ var QUIZ = {
     <h2>퀴즈가 제출되었습니다</h2>
     <p>참여해 주셔서 감사합니다.<br>오늘도 끄고, 뽑고, 치우고 퇴근해요.</p>
   </section>
-  <p class="gift"><b>추첨을 통해 20명에게 커피쿠폰을 보내드립니다</b>추첨 대상 7문항을 모두 맞힌 분<br>참여 기간 1월 15일(금)까지<br>쿠폰 발송 1월 20일(수)</p>
+  <p class="gift"><b>추첨을 통해 20명에게 커피쿠폰을 보내드립니다</b>추첨 대상 8문항을 모두 맞힌 분<br>참여 기간 1월 15일(금)까지<br>쿠폰 발송 1월 20일(수)</p>
   <p class="foot">(주)시몬스 안전보건경영부</p>
 </main>
 <script>
@@ -120,7 +123,13 @@ var QUIZ = {
       l.className = 'o'; r.type = 'radio'; r.name = 'q' + i; r.value = o[0];
       l.append(r, o[1]); box.append(l);
     });
-    fs.append(lg, box); $('qs').append(fs);
+    fs.append(lg);
+    if (q[2]) {
+      var h = document.createElement('p'); h.className = 'hint';
+      q[2].split('*').forEach(function (s, n) { var e = document.createElement(n % 2 ? 'b' : 'span'); e.textContent = s; h.append(e); });
+      fs.append(h);
+    }
+    fs.append(box); $('qs').append(fs);
   });
 
   function fail(msg, el) {
